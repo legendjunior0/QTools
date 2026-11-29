@@ -29,7 +29,7 @@
     </queries>
 
     <application
-        android:label="SolCube"
+        android:label="QTools"
         android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault.DayNight"
         android:allowBackup="true"
