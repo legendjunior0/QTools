@@ -238,7 +238,7 @@ class SetupActivity : Activity() {
             runCatching { SolCubeService.sync(applicationContext) }
         }.start()
         main.post {
-            Toast.makeText(this, I18n.t("SolCube is ready"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, I18n.t("QTools is ready"), Toast.LENGTH_SHORT).show()
             // Only from the foreground: Android blocks activity starts while the user is still in Settings.
             // Otherwise MainActivity opens the tour the next time SolCube comes to the front.
             if (inForeground && !SetupPrefs.hasSeenIntro(this) && !FeatureIntroActivity.isOpen) {
@@ -285,7 +285,7 @@ class SetupActivity : Activity() {
             }
         }
         brandBar.addView(iconView, LinearLayout.LayoutParams(32.dp, 32.dp).apply { rightMargin = 10.dp })
-        brandBar.addView(label("SolCube", 22f, p.fg, bold = true).apply {
+        brandBar.addView(label("QTools", 22f, p.fg, bold = true).apply {
             typeface = fontBold
             letterSpacing = -0.02f
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -994,7 +994,7 @@ class SetupActivity : Activity() {
                 override fun onViewDetachedFromWindow(v: View) { cancel() }
             })
         }
-        devStatusLabel = label("Waiting… SolCube moves on by itself", 14f, p.sub)
+        devStatusLabel = label("Waiting… QTools moves on by itself", 14f, p.sub)
         addView(dot, LinearLayout.LayoutParams(8.dp, 8.dp).apply { rightMargin = 9.dp })
         addView(devStatusLabel, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
     }
@@ -1042,7 +1042,7 @@ class SetupActivity : Activity() {
             }),
             LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = 14.dp },
         )
-        addView(label(if (reconnect) "Reconnect SolCube" else "Link SolCube", 25f, p.fg, bold = true).apply {
+        addView(label(if (reconnect) "Reconnect QTools" else "Link QTools", 25f, p.fg, bold = true).apply {
             typeface = fontBold
         })
 
@@ -1062,7 +1062,7 @@ class SetupActivity : Activity() {
         if (reconnect) {
             addView(
                 TextView(this@SetupActivity).apply {
-                    text = richText("SolCube paused, usually after a restart without Wi-Fi. Tap ***Start*** and it reconnects by itself.")
+                    text = richText("QTools paused, usually after a restart without Wi-Fi. Tap ***Start*** and it reconnects by itself.")
                     textSize = 16f
                     setTextColor(p.sub)
                     typeface = fontRegular
@@ -1140,7 +1140,7 @@ class SetupActivity : Activity() {
             PairingService.Phase.WATCHING -> if (isReconnectMode()) "Waiting for Wireless debugging…" else "Waiting for you to tap Pair device…"
             PairingService.Phase.PAIRING_READY -> "Got it. Now pull down notifications and tap Enter code"
             PairingService.Phase.PAIRING -> "Checking the code…"
-            PairingService.Phase.CONNECTING -> "Starting SolCube…"
+            PairingService.Phase.CONNECTING -> "Starting QTools…"
             PairingService.Phase.READY -> "All set!"
             PairingService.Phase.ERROR -> snap.error.ifEmpty { "That didn't work. Tap the button to try again; nothing was changed." }
         }
@@ -1226,7 +1226,7 @@ class SetupActivity : Activity() {
     }
 
     private fun previewToast() =
-        Toast.makeText(this, I18n.t("Preview only — SolCube is already connected"), Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, I18n.t("Preview only — QTools is already connected"), Toast.LENGTH_SHORT).show()
 
     private fun wirelessDebuggingIntents(): List<Intent> {
         val settings = "com.android.settings"
@@ -1379,9 +1379,9 @@ class SetupActivity : Activity() {
         }
         box.addView(label("Is this safe?", 23f, p.fg, bold = true).apply { typeface = fontBold; letterSpacing = -0.01f })
         listOf(
-            "**Yes.** SolCube uses ***Wireless debugging***, a switch built into Android. It gives SolCube extra abilities without rooting your phone.",
-            "It only connects SolCube to this phone. Nothing goes over the internet, and SolCube collects no data.",
-            "It stays on, together with ***USB debugging***, so SolCube can start by itself after a restart.",
+            "**Yes.** QTools uses ***Wireless debugging***, a switch built into Android. It gives QTools extra abilities without rooting your phone.",
+            "It only connects QTools to this phone. Nothing goes over the internet, and QTools collects no data.",
+            "It stays on, together with ***USB debugging***, so QTools can start by itself after a restart.",
             "To undo it, turn off ***Developer options*** in Settings.",
         ).forEach { t ->
             box.addView(TextView(this).apply {
