@@ -184,7 +184,7 @@ class FeatureIntroActivity : Activity() {
             }
         }
         topBar.addView(iconView, LinearLayout.LayoutParams(28.dp, 28.dp).apply { rightMargin = 9.dp })
-        topBar.addView(label("SolCube", 20f, p.fg, bold = true).apply {
+        topBar.addView(label("QTools", 20f, p.fg, bold = true).apply {
             typeface = fontBold
             letterSpacing = -0.02f
         })
@@ -446,7 +446,7 @@ class FeatureIntroActivity : Activity() {
     private fun updateControls(idx: Int) {
         counterView.text = "${idx + 1} / ${slides.size}"
         backBtn.visibility = if (idx > 0) View.VISIBLE else View.GONE
-        nextBtn.text = I18n.t(if (idx == slides.lastIndex) "Start using SolCube  →" else "Next  →")
+        nextBtn.text = I18n.t(if (idx == slides.lastIndex) "Start using QTools  →" else "Next  →")
         for (i in dots.indices) {
             val d = dots[i]
             val act = i == idx
