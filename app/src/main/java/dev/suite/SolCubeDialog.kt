@@ -78,38 +78,39 @@ object Look {
 
     fun palette(ctx: Context): Palette {
         val base = basePalette(ctx)
-        if (!isDark(ctx)) return base.copy(fill = mid(base.accent, base.accent2, 242), fillShine = 0.37f)
-        // Glow, matched to the icon's floating cube: honey-cream top into burnt amber, a bright
-        // gold rim and a saturated orange-gold halo.
+        if (!isDark(ctx)) return base.copy(
+            accent = Color.rgb(0x09, 0x4B, 0x7E), accent2 = Color.rgb(0x16, 0x67, 0xA2),
+            onAccent = Color.rgb(0xFF, 0xFF, 0xFF), link = Color.rgb(0x09, 0x4B, 0x7E),
+            fill = Color.argb(242, 0x2A, 0x7A, 0xB3), fillStroke = Color.argb(210, 0x53, 0xA7, 0xD9),
+            halo = Color.argb(100, 0x53, 0xA7, 0xD9), fillShine = 0.45f,
+        )
         return base.copy(
-            accent = Color.rgb(0xFF, 0xDF, 0x9E), accent2 = Color.rgb(0xE0, 0x8C, 0x24),
-            onAccent = Color.rgb(0x1E, 0x10, 0x02), link = Color.rgb(0xFF, 0xCE, 0x4A),
-            fill = Color.argb(250, 0xF4, 0xB2, 0x4C), fillStroke = Color.argb(210, 0xFF, 0xE4, 0x9A),
-            halo = Color.argb(185, 0xFF, 0x9E, 0x1A), fillShine = 1.1f,
+            accent = Color.rgb(0x92, 0xD0, 0xF1), accent2 = Color.rgb(0x2A, 0x7A, 0xB3),
+            onAccent = Color.rgb(0x01, 0x2B, 0x52), link = Color.rgb(0x92, 0xD0, 0xF1),
+            fill = Color.argb(250, 0x16, 0x67, 0xA2), fillStroke = Color.argb(210, 0x92, 0xD0, 0xF1),
+            halo = Color.argb(185, 0x53, 0xA7, 0xD9), fillShine = 1.0f,
         )
     }
 
-    // "Sol": colours of the SolCube icon. Night = the icon's black with its amber-gold glow on
-    // buttons and links; day = porcelain (the white cubes) with ink buttons and amber links.
+    // QTools blue/cyan palette: deep navy surfaces with bright cyan-blue interactive accents.
     private fun basePalette(ctx: Context) = if (isDark(ctx)) Palette(
-        // almost pitch black; the glows are barely-there tints
-        base = Color.rgb(0x04, 0x03, 0x02),
-        glows = listOf(Color.rgb(0x1E, 0x12, 0x05), Color.rgb(0x12, 0x0C, 0x06), Color.rgb(0x1A, 0x10, 0x04), Color.rgb(0x0E, 0x0B, 0x08)),
-        glass = white(0.045f), sheen = white(0.035f), stroke = white(0.09f), chip = white(0.045f),
-        fg = Color.rgb(0xF5, 0xF1, 0xEA), sub = Color.rgb(0xBC, 0xB3, 0xA6),
-        accent = Color.rgb(0xFF, 0xD2, 0x7E), accent2 = Color.rgb(0xE0, 0x93, 0x2C),
-        onAccent = Color.rgb(0x1A, 0x11, 0x05), link = Color.rgb(0xF7, 0xCC, 0x5C),
+        base = Color.rgb(0x01, 0x12, 0x22),
+        glows = listOf(Color.rgb(0x01, 0x2B, 0x52), Color.rgb(0x09, 0x35, 0x5D), Color.rgb(0x09, 0x4B, 0x7E), Color.rgb(0x06, 0x20, 0x39)),
+        glass = white(0.045f), sheen = white(0.035f), stroke = white(0.10f), chip = white(0.055f),
+        fg = Color.rgb(0xF0, 0xF7, 0xFC), sub = Color.rgb(0xA9, 0xC7, 0xD9),
+        accent = Color.rgb(0x92, 0xD0, 0xF1), accent2 = Color.rgb(0x2A, 0x7A, 0xB3),
+        onAccent = Color.rgb(0x01, 0x2B, 0x52), link = Color.rgb(0x92, 0xD0, 0xF1),
         warn = Color.rgb(0xFF, 0x86, 0x5E), ok = Color.rgb(0x5E, 0xE0, 0x82),
-        panel = Color.rgb(0x11, 0x0E, 0x0A),
+        panel = Color.rgb(0x04, 0x1C, 0x31),
     ) else Palette(
-        base = Color.rgb(0xF6, 0xF2, 0xEC),
-        glows = listOf(Color.rgb(0xEE, 0xD6, 0xAE), Color.rgb(0xE6, 0xDC, 0xCC), Color.rgb(0xF2, 0xD9, 0xB4), Color.rgb(0xE2, 0xDA, 0xD0)),
-        glass = white(0.58f), sheen = white(0.5f), stroke = white(0.9f), chip = white(0.45f),
-        fg = Color.rgb(0x18, 0x17, 0x1C), sub = Color.rgb(0x5F, 0x5A, 0x55),
-        accent = Color.rgb(0x2A, 0x25, 0x20), accent2 = Color.rgb(0x12, 0x0F, 0x0C),
-        onAccent = Color.rgb(0xFF, 0xE2, 0xA8), link = Color.rgb(0x9C, 0x74, 0x06),
+        base = Color.rgb(0xF2, 0xF8, 0xFC),
+        glows = listOf(Color.rgb(0xB9, 0xE7, 0xF7), Color.rgb(0xD8, 0xEE, 0xF8), Color.rgb(0x92, 0xD0, 0xF1), Color.rgb(0xE5, 0xF3, 0xF9)),
+        glass = white(0.68f), sheen = white(0.58f), stroke = white(0.92f), chip = white(0.52f),
+        fg = Color.rgb(0x10, 0x24, 0x35), sub = Color.rgb(0x4F, 0x6B, 0x7E),
+        accent = Color.rgb(0x09, 0x4B, 0x7E), accent2 = Color.rgb(0x01, 0x2B, 0x52),
+        onAccent = Color.rgb(0xFF, 0xFF, 0xFF), link = Color.rgb(0x09, 0x4B, 0x7E),
         warn = Color.rgb(0xB8, 0x3E, 0x1C), ok = Color.rgb(0x16, 0x8F, 0x3E),
-        panel = Color.rgb(0xFB, 0xF8, 0xF3),
+        panel = Color.rgb(0xF8, 0xFC, 0xFE),
     )
 
     fun font(ctx: Context, weight: Int): Typeface = Fonts.get(ctx, weight)
