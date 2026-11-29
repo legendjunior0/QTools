@@ -297,7 +297,7 @@ class MainActivity : Activity() {
         engineCard.visibility = if (showEngineCard) View.VISIBLE else View.GONE
         when (s.shell) {
             Shell.State.NOT_RUNNING -> if (!AdbEngine.isPaired(this)) {
-                engineText.text = I18n.t("SolCube now runs on its own SolEngine instead of Shizuku. Pair it once (about a minute) to turn your features back on.")
+                engineText.text = I18n.t("QTools now runs on its own SolEngine instead of Shizuku. Pair it once (about a minute) to turn your features back on.")
                 engineButton.text = I18n.t("Set up SolEngine")
             } else {
                 engineText.text = I18n.t("SolEngine isn't running (it stops when the phone restarts). It starts by itself on Wi-Fi, or tap Start.")
@@ -610,7 +610,7 @@ class MainActivity : Activity() {
 
     private fun build(initialScrollY: Int = 0): View = buildTabbed(initialScrollY)
 
-    private fun buildHeaderTitle() = label("SolCube", 42f, p.fg).apply {
+    private fun buildHeaderTitle() = label("QTools", 42f, p.fg).apply {
         typeface = fontBold
         letterSpacing = -0.02f
     }
@@ -669,8 +669,8 @@ class MainActivity : Activity() {
             }
             // marked as asked only when a button is tapped, so a dialog lost to a rebuild comes back
             SolCubeDialog.Builder(this)
-                .setTitle("Keep SolCube running")
-                .setMessage("vivo pauses apps in the background to save battery. Allow SolCube there, or Gestures, Routines and Circle to Search can stop after a while.\n\nFind SolCube in the list and turn it on.")
+                .setTitle("Keep QTools running")
+                .setMessage("vivo pauses apps in the background to save battery. Allow QTools there, or Gestures, Routines and Circle to Search can stop after a while.\n\nFind QTools in the list and turn it on.")
                 .setPositiveButton("Allow") { _, _ ->
                     pUi.edit().putBoolean(KEY_KEEP_RUNNING_ASKED, true).apply()
                     openVivoPower()
@@ -1082,7 +1082,7 @@ class MainActivity : Activity() {
                 LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             powerRow.addView(label("›", 18f, p.sub))
             addView(powerRow)
-            addView(label("Allow SolCube to use power in the background, or vivo freezes it.", 12.5f, p.sub).apply {
+            addView(label("Allow QTools to use power in the background, or vivo freezes it.", 12.5f, p.sub).apply {
                 setPadding(0, 4.dp, 0, 0)
             })
         }
@@ -1134,7 +1134,7 @@ class MainActivity : Activity() {
             val report = lastDiagReport
             if (report.isNotEmpty()) {
                 val cm = getSystemService(android.content.ClipboardManager::class.java)
-                cm?.setPrimaryClip(android.content.ClipData.newPlainText("SolCube diagnostics", report))
+                cm?.setPrimaryClip(android.content.ClipData.newPlainText("QTools diagnostics", report))
                 toast("Diagnostics copied")
             }
         }, LinearLayout.LayoutParams(MATCH_PARENT, 38.dp).apply { topMargin = 12.dp })
@@ -1156,7 +1156,7 @@ class MainActivity : Activity() {
             setPadding(10.dp, 0, 10.dp, 0)
         }
         lateinit var restartBtn: TextView
-        restartBtn = pillButton("Restart SolCube", filled = false, size = 13.5f, autoFit = true) { restartSolCube(restartBtn) }.apply {
+        restartBtn = pillButton("Restart QTools", filled = false, size = 13.5f, autoFit = true) { restartSolCube(restartBtn) }.apply {
             setPadding(10.dp, 0, 10.dp, 0)
         }
         settingsActions.addView(updateBtn, LinearLayout.LayoutParams(0, 42.dp, 1f))
@@ -1521,7 +1521,7 @@ class MainActivity : Activity() {
                 tabSectionHeader(
                     "Settings",
                     BottomNavPill.ICON_SETTINGS,
-                    initialSummary = "SolCube ${Updates.current(this@MainActivity)}",
+                    initialSummary = "QTools ${Updates.current(this@MainActivity)}",
                     showDot = false,
                 ).card,
                 headerCardParams(),
@@ -1537,7 +1537,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_HORIZONTAL
                 topMargin = 18.dp
             })
-            addView(label("SolCube ${Updates.current(this@MainActivity)}", 12f, p.sub, localize = false).apply { gravity = Gravity.CENTER },
+            addView(label("QTools ${Updates.current(this@MainActivity)}", 12f, p.sub, localize = false).apply { gravity = Gravity.CENTER },
                 LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = 10.dp })
         }
 
@@ -1713,7 +1713,7 @@ class MainActivity : Activity() {
     private fun restartSolCube(btn: TextView? = null) {
         btn?.isEnabled = false
         btn?.text = "Restarting…"
-        toast("Restarting SolCube (back in ~2 s)…")
+        toast("Restarting QTools (back in ~2 s)…")
         io.execute {
             if (Shell.state() == Shell.State.READY) {
                 val res = Shell.command(this, Shell.Kind.UTIL, "restart-suite")
@@ -1725,7 +1725,7 @@ class MainActivity : Activity() {
             SolCubeService.sync(this)
             main.post {
                 btn?.isEnabled = true
-                btn?.text = "Restart SolCube"
+                btn?.text = "Restart QTools"
                 poll()
                 toast("Restarted (SolEngine wasn't running)")
             }
@@ -2437,12 +2437,12 @@ class MainActivity : Activity() {
         card.addView(statusRow, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = 8.dp })
         dpDetail = label("", 13f, p.sub)
         card.addView(dpDetail, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = 6.dp })
-        dpMake = pillButton("Make SolCube the handler", filled = true, autoFit = true) {
+        dpMake = pillButton("Make QTools the handler", filled = true, autoFit = true) {
             if (dpBusy) return@pillButton
             if (Shell.state() != Shell.State.READY) {
                 SolCubeDialog.Builder(this)
                     .setTitle("Set it up yourself")
-                    .setMessage("Without the one-minute unlock, SolCube can't do this for you. Double-press the power button, pick SolCube and tap Always.\n\nIf nothing happens, first turn on “Double press the Power button to quickly swipe cards” in vivo Wallet.")
+                    .setMessage("Without the one-minute unlock, QTools can't do this for you. Double-press the power button, pick QTools and tap Always.\n\nIf nothing happens, first turn on “Double press the Power button to quickly swipe cards” in vivo Wallet.")
                     .setPositiveButton("Unlock instead") { _, _ -> openSetup(fromUnlock = true) }
                     .setNegativeButton("OK", null)
                     .show()
@@ -2510,9 +2510,9 @@ class MainActivity : Activity() {
         val wallet = DoublePress.walletSwitchOn(this)
         val ready = mine && wallet
         dpStatus.put(when {
-            ready -> "SolCube handles it"
+            ready -> "QTools handles it"
             mine -> "vivo's double press is off"
-            else -> "Not handled by SolCube"
+            else -> "Not handled by QTools"
         })
         dpStatus.setTextColor(if (ready) p.ok else p.sub)
         (dpDot.background as GradientDrawable).setColor(if (ready) p.ok else alpha(p.sub, 0.5f))
@@ -3676,7 +3676,7 @@ class MainActivity : Activity() {
             }
             box.addView(nameField, LinearLayout.LayoutParams(MATCH_PARENT, 46.dp).apply { topMargin = 12.dp })
         } else {
-            box.addView(label("Draw ${GestureStore.name(this, forId)} your way, $need times. SolCube keeps these next to its own version.",
+            box.addView(label("Draw ${GestureStore.name(this, forId)} your way, $need times. QTools keeps these next to its own version.",
                 12.5f, p.sub))
         }
         val progress = label("", 13.5f, p.fg, bold = true)
@@ -4515,7 +4515,7 @@ class MainActivity : Activity() {
 
             if (type == "double_press") {
                 if (!DoublePress.ready(this)) {
-                    whenCard.addView(label("Double power press isn't handled by SolCube yet.",
+                    whenCard.addView(label("Double power press isn't handled by QTools yet.",
                         12f, p.sub).apply { setPadding(0, 8.dp, 0, 0) })
                     whenCard.addView(textButton("Set up double press") {
                         io.execute {
@@ -4917,7 +4917,7 @@ class MainActivity : Activity() {
                     }
                 } else if (manual) {
                     SolCubeDialog.Builder(this).setTitle("You're up to date")
-                        .setMessage("SolCube ${Updates.current(this)} is the latest version.")
+                        .setMessage("QTools ${Updates.current(this)} is the latest version.")
                         .setPositiveButton("OK", null).show()
                 }
                 openedNow = false
@@ -4960,10 +4960,10 @@ class MainActivity : Activity() {
         )
         SolCubeDialog.Builder(this)
             .setTitle("Request a language")
-            .setMessage("Want SolCube in your language? Open an issue on GitHub or send me a DM on Reddit.")
+            .setMessage("Want QTools in your language? Open an issue on GitHub or send me a DM on Reddit.")
             .setItems(opts) { _, which ->
                 val url = if (which == 0) {
-                    "https://github.com/HerrKaizer/SolCube/issues/new?title=Language+request"
+                    "https://github.com/HerrKaizer/QTools/issues/new?title=Language+request"
                 } else {
                     "https://www.reddit.com/user/HerrKaizer__/"
                 }
