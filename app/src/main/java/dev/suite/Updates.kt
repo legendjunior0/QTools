@@ -23,8 +23,8 @@ import java.net.URL
  * can show its release notes dialog.
  */
 object Updates {
-    const val RELEASES = "https://github.com/HerrKaizer/SolCube/releases"
-    private const val API = "https://api.github.com/repos/HerrKaizer/SolCube/releases/latest"
+    const val RELEASES = "https://github.com/legendjunior0/QTools/releases"
+    private const val API = "https://api.github.com/repos/legendjunior0/QTools/releases/latest"
     private const val EVERY = 12 * 60 * 60 * 1000L   // twice a day
     private const val REMIND_DELAY_MS = 24 * 60 * 60 * 1000L
     private const val P = "updates"
@@ -69,7 +69,7 @@ object Updates {
             c.connectTimeout = 10_000
             c.readTimeout = 10_000
             c.setRequestProperty("Accept", "application/vnd.github+json")
-            c.setRequestProperty("User-Agent", "SolCube-app")
+            c.setRequestProperty("User-Agent", "QTools-app")
             val code = c.responseCode
             if (code != 200) { Log.w("SolCube", "update check: HTTP $code"); return available(ctx) }
             val j = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
@@ -132,7 +132,7 @@ object Updates {
         val n = Notification.Builder(ctx, CHANNEL_UPDATES)
             .setSmallIcon(R.drawable.ic_notif_update)
             .setContentTitle(I18n.t("New update available"))
-            .setContentText("SolCube ${r.version}")
+            .setContentText("QTools ${r.version}")
             .setAutoCancel(true)
             .setContentIntent(openPi)
             .addAction(Notification.Action.Builder(null as Icon?, I18n.t("Remind me later"), remindPi).build())
