@@ -1,0 +1,64 @@
+name: RPF APK reverse-engineering
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - rpf-editor-android17-fix
+    paths:
+      - "input/base.apk"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout workspace
+        uses: actions/checkout@v4
+
+      - name: Verify input APK
+        run: |
+          test -s input/base.apk || { echo "Missing input/base.apk. Add the original APK to this branch first."; exit 1; }
+          file input/base.apk
+          sha256sum input/base.apk
+
+      - name: Install Java and apktool
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install apktool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool unzip
+          
+      - name: Install JADX
+        run: |
+          VERSION="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
+          ASSET_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(a["browser_download_url"] for a in d["assets"] if a["name"].endswith(".zip") and "with-jre" in a["name"]))')"
+          curl -fL "$ASSET_URL" -o /tmp/jadx.zip
+          sudo unzip -q /tmp/jadx.zip -d /opt/jadx
+          echo "/opt/jadx/bin" >> "$GITHUB_PATH"
+          echo "JADX $VERSION installed"
+
+      - name: Inspect APK and decode resources
+        run: |
+          mkdir -p output
+          apktool d -f input/base.apk -o output/apktool
+          unzip -l input/base.apk > output/archive-list.txt
+          aapt dump badging input/base.apk > output/badging.txt || true
+
+      - name: Decompile DEX
+        run: |
+          jadx --show-bad-code -d output/jadx input/base.apk
+
+      - name: Upload reverse-engineering results
+        uses: actions/upload-artifact@v4
+        with:
+          name: openiv-rpf-apk-analysis
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
